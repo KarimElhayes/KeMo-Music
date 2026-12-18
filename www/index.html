@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KeMo Music</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <div class="app">
+    <header class="top-bar">
+      <div class="logo">KeMo <span>Music</span></div>
+      <div class="actions">
+        <label class="btn-folder" for="folderInput" title="اختيار مجلد صوتي" aria-label="اختيار مجلد صوتي">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/>
+          </svg>
+        </label>
+        <input type="file" id="folderInput" accept="audio/*" webkitdirectory directory multiple>
+      </div>
+    </header>
+
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="ابحث في مكتبتك أو المجلدات...">
+    </div>
+
+    <div class="folder-bar" id="folderBar" hidden></div>
+
+    <main class="library" id="trackList">
+      <div class="empty-state">
+        <label class="empty-folder-btn" for="folderInput" title="اختيار مجلد صوتي">
+          <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/>
+          </svg>
+        </label>
+        <p>مكتبتك فاضية حالياً</p>
+        <small>اضغط على أيقونة المجلد لاختيار ملفاتك الصوتية</small>
+      </div>
+    </main>
+
+    <footer class="player-bar">
+      <div class="now-playing">
+        <div class="mini-cover">♪</div>
+        <div class="meta">
+          <div class="title" id="nowTitle">لا يوجد تشغيل</div>
+          <div class="artist" id="nowMeta">اختر أغنية للبدء</div>
+        </div>
+      </div>
+
+      <div class="controls-area">
+        <div class="buttons">
+          <div class="vol-wrap">
+            <button type="button" class="icon-btn" id="volBtn" aria-label="مستوى الصوت" aria-expanded="false" title="مستوى الصوت"></button>
+            <div class="vol-panel" id="volPanel" hidden>
+              <span class="eq-val" id="volVal">100</span>
+              <input type="range" id="volSlider" min="0" max="100" step="1" value="100" aria-label="مستوى الصوت">
+              <span class="eq-label">الصوت</span>
+            </div>
+          </div>
+
+          <button type="button" class="icon-btn" id="shuffleBtn" aria-label="عشوائي" aria-pressed="false" title="عشوائي"></button>
+          <button type="button" class="icon-btn" id="prevBtn" aria-label="السابق" title="السابق"></button>
+          <button type="button" class="play-btn" id="playBtn" aria-label="تشغيل أو إيقاف" title="تشغيل/إيقاف"></button>
+          <button type="button" class="icon-btn" id="nextBtn" aria-label="التالي" title="التالي"></button>
+          <button type="button" class="icon-btn" id="repeatBtn" aria-label="تكرار" aria-pressed="false" title="تكرار"></button>
+
+          <div class="eq-wrap">
+            <button type="button" class="icon-btn" id="eqBtn" aria-label="معادل الصوت" aria-expanded="false" title="معادل الصوت">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="4" y1="21" x2="4" y2="14"/>
+                <line x1="4" y1="10" x2="4" y2="3"/>
+                <line x1="12" y1="21" x2="12" y2="12"/>
+                <line x1="12" y1="8" x2="12" y2="3"/>
+                <line x1="20" y1="21" x2="20" y2="16"/>
+                <line x1="20" y1="12" x2="20" y2="3"/>
+                <line x1="1" y1="14" x2="7" y2="14"/>
+                <line x1="9" y1="8" x2="15" y2="8"/>
+                <line x1="17" y1="16" x2="23" y2="16"/>
+              </svg>
+            </button>
+
+            <div class="eq-panel" id="eqPanel" hidden>
+              <div class="eq-head">
+                <span>EQ</span>
+                <button type="button" id="eqReset">Reset</button>
+              </div>
+              <div class="eq-bands" id="eqBands"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="progress-row">
+          <span id="curTime">0:00</span>
+          <input type="range" id="seekBar" value="0" min="0" max="100" step="0.1">
+          <span id="durTime">0:00</span>
+        </div>
+      </div>
+
+      <div class="volume-area"></div>
+    </footer>
+  </div>
+
+  <audio id="audioPlayer"></audio>
+  <script src="./script.js"></script>
+</body>
+</html>
